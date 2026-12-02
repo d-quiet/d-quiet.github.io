@@ -1,0 +1,60 @@
+import{_ as n,c as e,a,o as i}from"./app-Ba0NzpXy.js";const l={};function c(d,s){return i(),e("div",null,s[0]||(s[0]=[a(`<h2 id="一、docker安装环境检查" tabindex="-1"><a class="header-anchor" href="#一、docker安装环境检查"><span>一、Docker安装环境检查</span></a></h2><div class="language-Linux line-numbers-mode" data-highlighter="prismjs" data-ext="Linux" data-title="Linux"><pre><code><span class="line">cat /etc/os-release</span>
+<span class="line"></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div></div></div><h2 id="二、docker安装" tabindex="-1"><a class="header-anchor" href="#二、docker安装"><span>二、docker安装</span></a></h2><div class="language-Linux line-numbers-mode" data-highlighter="prismjs" data-ext="Linux" data-title="Linux"><pre><code><span class="line">1.安装必要的系统工具</span>
+<span class="line"></span>
+<span class="line">sudo yum install -y yum-utils device-mapper-persistent-data lvm2</span>
+<span class="line"></span>
+<span class="line">2、添加软件源信息</span>
+<span class="line"></span>
+<span class="line">sudo yum-config-manager --add-repo http://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo</span>
+<span class="line"></span>
+<span class="line">3、更新yum索引列表并安装Docker引擎</span>
+<span class="line"></span>
+<span class="line">sudo yum makecache fast</span>
+<span class="line"></span>
+<span class="line">4、yum索引列表没有更新可以直接使用yum makecache</span>
+<span class="line"></span>
+<span class="line">sudo yum install docker-ce</span>
+<span class="line"></span>
+<span class="line">5、安装过程中会提示确认，输入y以确认 6、开启Docker服务</span>
+<span class="line"></span>
+<span class="line">sudo service docker start</span>
+<span class="line">or</span>
+<span class="line">systemctl start docker</span>
+<span class="line"></span>
+<span class="line">6、测试是否安装成功</span>
+<span class="line"></span>
+<span class="line">docker version</span>
+<span class="line"></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div><h2 id="三、常用命令" tabindex="-1"><a class="header-anchor" href="#三、常用命令"><span>三、常用命令</span></a></h2><div class="language-Linux line-numbers-mode" data-highlighter="prismjs" data-ext="Linux" data-title="Linux"><pre><code><span class="line">1、列出容器</span>
+<span class="line"></span>
+<span class="line">docker ps [OPTIONS]</span>
+<span class="line"></span>
+<span class="line">OPTIONS说明：</span>
+<span class="line">-a：显示所有的容器：‌使用-a参数可以列出当前服务器中所有的容器，‌无论是否在运行。‌</span>
+<span class="line">-f：根据条件过滤显示的内容：‌通过-f参数可以指定条件过滤显示的内容，‌支持多个条件通过多次使用-f参数进行设置，‌相同条件之间关系是或，‌不同条件之间关系是与。‌支持模糊匹配和正则表达式。‌</span>
+<span class="line">–format：指定返回值的模板文件：‌使用--format参数可以用来规范输出的容器列表内容格式，‌这在使用工具进行维护时非常有用。‌</span>
+<span class="line">-l：显示最近创建的容器：‌-l参数用于显示最近创建的容器。‌</span>
+<span class="line">-n：列出最近创建的n个容器：‌-n参数紧跟的参数表示需要查看的容器的数量。‌</span>
+<span class="line">–no-trunc不截断输出：‌使用--no-trunc参数可以确保输出内容不被截断。‌</span>
+<span class="line">-q：静默模式，‌只显示容器编号：‌-q参数使命令以静默模式运行，‌仅列出CONTAINER ID字段，‌常用于批量操作如批量停止所有容器。‌</span>
+<span class="line">-s：显示总的文件大小：‌-s参数用于显示容器的文件大小，‌包括容器增加的大小和容器的虚拟大小。‌</span>
+<span class="line"></span>
+<span class="line">2、进入容器</span>
+<span class="line">docker exec [OPTIONS] CONTAINER COMMAND [ARG…]</span>
+<span class="line"></span>
+<span class="line">OPTIONS常用：</span>
+<span class="line">docker exec -it &lt;容器&gt; bash‌：进入容器开启交互式 shell，最常用，适合调试排查</span>
+<span class="line">docker exec -d &lt;容器&gt; touch /tmp/test‌：后台执行一次性命令，不干扰主进程</span>
+<span class="line">‌docker exec -u root &lt;容器&gt; 命令‌：以 root 身份执行，适合权限不足时排查</span>
+<span class="line">‌docker exec -w /var/log &lt;容器&gt; 命令‌：直接指定工作目录，省去先 cd 的步骤</span>
+<span class="line">‌docker exec -e VAR=1 &lt;容器&gt; env‌：临时注入环境变量，不影响容器配置</span>
+<span class="line"></span>
+<span class="line">3、查看容器日志</span>
+<span class="line"></span>
+<span class="line">docker logs [OPTIONS] CONTAINER</span>
+<span class="line"></span>
+<span class="line">OPTIONS说明：</span>
+<span class="line">如果你想实时地跟踪日志输出，可以添加-f或--follow选项：docker logs -f my_container</span>
+<span class="line">如果只想查看最后几条日志，可以使用--tail选项：docker logs --tail 10 my_container</span>
+<span class="line">如果你想从特定时间开始查看日志，可以使用--since选项，例如查看最近10分钟的日志：docker logs --since 10m my_container</span>
+<span class="line"></span>
+<span class="line"></span></code></pre><div class="line-numbers" aria-hidden="true" style="counter-reset:line-number 0;"><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div><div class="line-number"></div></div></div>`,6)]))}const p=n(l,[["render",c],["__file","Dockerkuaisubushu.html.vue"]]),v=JSON.parse('{"path":"/blogs/Docker/2026/Dockerkuaisubushu.html","title":"Docker 快速部署","lang":"en-US","frontmatter":{"title":"Docker 快速部署","date":"2026/10/23","tags":["Docker部署"],"categories":["Docker"]},"headers":[{"level":2,"title":"一、Docker安装环境检查","slug":"一、docker安装环境检查","link":"#一、docker安装环境检查","children":[]},{"level":2,"title":"二、docker安装","slug":"二、docker安装","link":"#二、docker安装","children":[]},{"level":2,"title":"三、常用命令","slug":"三、常用命令","link":"#三、常用命令","children":[]}],"git":{},"filePathRelative":"blogs/Docker/2026/Docker快速部署.md"}');export{p as comp,v as data};
